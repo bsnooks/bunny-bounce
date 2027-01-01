@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#63d2ff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bunny Bounce">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css?v=3">
+<title>Bunny Bounce</title>
+</head>
+<body>
+<svg width="0" height="0" class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="gear" viewBox="0 0 32 32"><path fill="currentColor" fill-rule="evenodd" d="M12 2Q16 1 20 2L21 6L24 8L28 7L31 13L28 16L28 18L31 21L27 27L23 26L21 27L20 31H12L11 27L8 25L4 26L1 20L4 17V15L1 12L5 6L9 7L11 6ZM16 10a6 6 0 1 0 .01 0"/></symbol>
+<symbol id="speaker" viewBox="0 0 32 32"><path d="M3 10H8L15 4Q18 2 18 6V26Q18 30 15 28L8 22H3Q1 22 1 20V12Q1 10 3 10" fill="currentColor"/><path d="M22 11Q26 16 22 21M26 6Q34 16 26 26" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3.5"/></symbol>
+<symbol id="cup" viewBox="0 0 40 40"><g stroke="#764025" stroke-width="2.5" stroke-linejoin="round" fill="#ffbd22"><path d="M11 7H3Q2 20 14 20M29 7H37Q38 20 26 20M17 22V30L11 33V36H29V33L23 30V22Z"/><path d="M8 4H32Q31 26 20 26Q9 26 8 4Z" fill="#ffda44"/></g><path d="M20 7L22 11L27 12L23 15L24 20L20 17L16 20L17 15L13 12L18 11" fill="#fffce2"/></symbol>
+<symbol id="heart" viewBox="0 0 36 34"><path d="M18 32C-15 11 9 -6 18 7C27 -6 51 11 18 32Z" fill="#ff4e75" stroke="#572d41" stroke-width="2.7"/><path d="M8 12Q8 8 12 8" stroke="white" stroke-width="3" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="arrow" viewBox="0 0 40 40"><path d="M34 20H7M19 7L6 20L19 33" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="play" viewBox="0 0 32 32"><path d="M5 6Q5 -1 12 3L27 12Q32 16 27 20L12 29Q5 33 5 26Z" fill="currentColor"/></symbol>
+</defs></svg>
+<canvas id="land" aria-hidden="true"></canvas>
+<main id="home">
+  <header>
+    <div class="pill"><svg><use href="#cup"/></svg><span id="best">Best 0 m</span></div>
+    <button class="round sound" aria-label="Sound"><svg><use href="#speaker"/></svg></button>
+    <button class="round" aria-label="Settings" id="settings"><svg><use href="#gear"/></svg></button>
+  </header>
+  <h1><img src="art/title.svg" alt="Bunny Bounce"><i></i><i></i><i></i><i></i></h1>
+  <div class="stage" aria-hidden="true">
+    <div class="side kitty"><img src="art/cat.svg" alt=""></div>
+    <div class="side snack"><img src="art/carrot.svg" alt=""><i></i><i></i></div>
+    <div class="hero"><img src="art/bunny.svg" alt=""><i></i><i></i></div>
+  </div>
+  <div class="menu">
+    <button id="start" class="main"><svg><use href="#play"/></svg>Play</button>
+    <button id="instructions"><b>?</b>How to play</button>
+  </div>
+</main>
+<section id="game" hidden aria-label="Bunny Bounce game">
+  <canvas id="field"></canvas>
+  <header>
+    <div class="stats"><div id="hearts"></div><div class="pill"><img src="art/carrot.svg" alt="Carrots"><span id="carrots">0 / 10</span></div></div>
+    <div id="height" class="pill">0 m</div>
+    <button class="round" id="pause" aria-label="Pause"><svg viewBox="0 0 32 32"><rect x="6" y="4" width="7" height="24" rx="3"/><rect x="19" y="4" width="7" height="24" rx="3"/></svg></button>
+  </header>
+  <div id="notice" role="status"></div>
+  <div class="controls">
+    <button id="left" class="round" aria-label="Move left"><svg><use href="#arrow"/></svg></button>
+    <button id="centerTilt" hidden>Recenter</button>
+    <button class="main" id="boost">Bounce!</button>
+    <button id="right" class="round" aria-label="Move right"><svg><use href="#arrow"/></svg></button>
+  </div>
+</section>
+<dialog id="modal" aria-labelledby="heading">
+<button aria-label="Close" class="round" id="close">×</button>
+<h2 id="heading"></h2>
+<div id="content"></div>
+</dialog>
+<script type="module" src="app.js?v=2"></script>
+</body></html>

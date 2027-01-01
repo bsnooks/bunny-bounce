@@ -1,0 +1,21 @@
+# Bunny Bounce
+
+[Play Bunny Bounce](https://bsnooks.github.io/bunny-bounce/)
+
+Bunny hops automatically. Hold the left and right buttons to steer, or choose **Settings → Tilt** on a phone. Tap **Bounce!** to jump higher and reach a friendly cat. Each cat chases away the wolf below it. Ten carrots earn an extra heart, and falling is safe.
+
+On a keyboard, steer with the arrow keys and press Space to bounce. To install the game on a phone, open the game link in Safari or Chrome and choose **Add to Home Screen** or **Install app**.
+
+## Development
+
+The files in `dist/` are the editable game source and the complete static website. There are no build dependencies.
+
+- Run `node test.mjs` with Node.js 24 to test the game logic, Play button, controls and offline assets.
+- Run `python3 -m http.server 3000 --directory dist` and open http://localhost:3000/ to play locally.
+- Keep asset paths relative so the game works under `/bunny-bounce/`. When updating cached files, bump the cache name in `dist/sw.js` and keep its asset list in sync with the page.
+
+## Publishing
+
+Push to `main` to run the tests and publish `dist/` through [GitHub Actions](https://github.com/bsnooks/bunny-bounce/actions/workflows/pages.yml). You can also rerun the workflow manually from the Actions tab on `main`. The Pages source in repository settings is **GitHub Actions**.
+
+The repository includes the [Apache 2.0 license](LICENSE). Font licenses are included for [Fredoka](dist/Fredoka-LICENSE.txt) and [Cherry Bomb One](Cherry-LICENSE.txt).

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="105" viewBox="0 0 240 105">
+<defs>
+<linearGradient id="soil" x2="0" y2="1"><stop stop-color="#9c492c"/><stop offset="1" stop-color="#ee9a50"/></linearGradient>
+<linearGradient id="grass" x2="0" y2="1"><stop stop-color="#d3f552"/><stop offset=".65" stop-color="#83de40"/><stop offset="1" stop-color="#4cbb39"/></linearGradient>
+<g id="flower"><path d="M0 0V14" stroke-width="3" stroke="#459147"/><path d="M-1 1C-14 4 -12 -9 -5 -7C-8 -16 8 -16 5 -7C15 -7 12 5 6 2C6 11 -8 10 -5 2" fill="#fffef8"/><circle cy="-3" r="4" fill="#ffb42b"/></g>
+</defs>
+<path d="M16 47Q15 74 37 82Q107 104 201 83Q225 77 224 43Z" fill="url(#soil)" stroke="#643738" stroke-width="5"/>
+<g fill="#a65431"><path d="M44 61l9 8 -8 6 -9 -7ZM108 73l10 7 -8 7 -9 -8ZM172 60l11 8 -8 9 -12 -9Z"/><circle r="4" cx="79" cy="79"/><circle r="3" cx="144" cy="74"/><circle r="3" cx="200" cy="72"/></g>
+<g fill="#ffc371"><path d="M63 63l8 5 -6 6 -7 -6ZM129 63l9 8 -7 5 -8 -7Z"/><circle r="4" cx="156" cy="83"/></g>
+<path d="M6 43Q8 31 20 30L13 19Q24 15 33 26Q35 12 44 11L45 27Q117 20 188 26Q189 17 201 12L199 26Q215 11 224 18L217 29Q240 35 232 51Q225 62 209 55Q195 76 179 56Q161 64 155 56C151 77 124 77 123 56Q104 67 92 55Q80 79 63 55Q48 64 37 54C22 70 2 59 6 43Z" fill="url(#grass)" stroke="#416035" stroke-width="5" stroke-linejoin="round"/>
+<path d="M20 39Q60 28 150 33M172 34L200 36" stroke="#edff75" stroke-width="6" stroke-linecap="round" fill="none"/>
+<use href="#flower" x="53" y="17"/><use href="#flower" transform="translate(186 21) scale(.75)"/>
+</svg>
