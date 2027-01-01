@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=1.1.1">
+<link rel="stylesheet" href="style.css?v=1.1.2">
 <title>Bunny Bounce</title>
 </head>
 <body>
@@ -41,7 +41,7 @@
       <button id="instructions"><b>?</b>How to play</button>
     </div>
   </div>
-  <small id="version">v1.1.1</small>
+  <small id="version">v1.1.2</small>
 </main>
 <section id="game" hidden aria-label="Bunny Bounce game">
   <canvas id="field"></canvas>
@@ -50,6 +50,13 @@
     <div class="altitude pill"><span id="level">Level 1</span><span id="height">0 m</span></div>
     <button class="round" id="pause" aria-label="Pause"><svg viewBox="0 0 32 32"><rect x="6" y="4" width="7" height="24" rx="3"/><rect x="19" y="4" width="7" height="24" rx="3"/></svg></button>
   </header>
+  <div id="damage" aria-hidden="true"><span>−1<svg viewBox="0 0 64 58">
+    <g stroke="#5a263c" stroke-width="4" stroke-linejoin="round" fill="#ff4b71">
+      <path d="M30 12C18 -7 0 5 3 19Q4 32 27 52L24 34L32 26L23 21Z"/>
+      <path d="M36 12C47 -6 65 5 61 20Q59 33 34 53L32 36L41 24L32 20Z"/>
+    </g>
+    <path d="M10 17Q10 10 16 10" stroke="white" stroke-width="4" stroke-linecap="round" fill="none"/>
+  </svg></span></div>
   <div id="notice" role="status"></div>
   <div class="controls">
     <button id="left" class="round" aria-label="Move left"><svg><use href="#arrow"/></svg></button>
@@ -60,8 +67,8 @@
 </section>
 <dialog id="modal" aria-labelledby="heading">
 <button aria-label="Close" class="round" id="close">×</button>
-<h2 id="heading"></h2>
+<h2 tabindex="-1" id="heading"></h2>
 <div id="content"></div>
 </dialog>
-<script type="module" src="app.js?v=1.1.1"></script>
+<script type="module" src="app.js?v=1.1.2"></script>
 </body></html>

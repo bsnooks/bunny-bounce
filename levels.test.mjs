@@ -45,7 +45,14 @@ for(let i=1;i<=5;i++){
   assert(!g.ready)
   const home=g.platforms.find(p=>p.kind==='wolf')
   g.wolfTime=3
-  if(i<5)assert.equal(g.wolfPosition(home),home)
+  const hopping=[2,4,5].includes(i)
+  const landing=g.platforms[home.i-1]
+  assert.equal(g.wolfPosition(home),hopping?landing:home)
+  const ledge=g.platforms[g.base+1]
+  g.movePlatforms(1)
+  assert.equal(ledge.x!==ledge.anchor,i>=3)
+  assert.equal(g.platforms[g.base].x,195)
+  assert.equal(g.wolfPosition(home).x,hopping?landing.x:home.x)
 }
 
 // Check the wolf on both ledges and in flight. The cat must be able to
@@ -63,7 +70,10 @@ for(const time of [0,2.12,3,4.6,5]){
     else assert(!at.i)
     land(g,400+offset)
     assert.equal(g.hearts,at.i===400+offset?2:3)
-    assert.deepEqual(cat,before)
+    // Cats ride their ledges but never hop to a different one.
+    assert.equal(cat.i,before.i)
+    assert.equal(cat.kind,before.kind)
+    assert.equal(cat.y,before.y)
   }
   let target
   const g=new Climb((kind,p,where)=>{if(kind==='cat')target=where},5)
@@ -76,6 +86,58 @@ for(const time of [0,2.12,3,4.6,5]){
   land(g,403)
   assert.equal(g.hearts,3)
 }
+const layout=new Climb(()=>{})
+layout.top=499
+layout.extend()
+const wolves=layout.platforms.filter(p=>p.kind==='wolf')
+for(const w of wolves){
+  assert.equal(layout.platforms[w.i+1].kind,'cat')
+  if([2,4,5].includes(levelAt(w.i)))assert.equal(layout.platforms[w.i-1].kind,'')
+}
+const count=level=>wolves.filter(w=>levelAt(w.i)===level).length
+assert(count(5)>count(4))
+assert.equal(count(1),12)
+
+// Only a safe landing replaces the checkpoint. Follow its current location,
+// including when the wolf has shifted to the ledge where Bunny landed.
+for(const hearts of [1,3]){
+  const g=new Climb(()=>{},5)
+  g.hearts=1
+  land(g,401)
+  const safe=g.platforms[401]
+  const carrots=g.carrots
+  const x=safe.x
+  g.movePlatforms(1)
+  g.wolfTime=3
+  land(g,402)
+  assert.equal(g.lastSafe,401)
+  assert.notEqual(x,safe.x)
+  assert.equal(g.hearts,0)
+  assert(!g.canBoost)
+  g.continueFromSafe(2)
+  assert.equal(g.hearts,0)
+  g.continueFromSafe(hearts)
+  assert.equal(g.hearts,hearts)
+  assert.equal(g.floor,401)
+  assert.equal(g.top,402)
+  assert.equal(g.x,safe.x)
+  assert.equal(g.y,safe.y)
+  assert.equal(g.carrots,carrots)
+  assert(g.shield>0)
+  g.continueFromSafe(hearts===1?3:1)
+  assert.equal(g.hearts,hearts)
+  land(g,407)
+  assert.equal(g.hearts,hearts)
+  assert.equal(g.lastSafe,401)
+  for(let j=0;j<310;j++)g.tick(1/120,0)
+  assert.equal(g.shield,0)
+}
+const fallback=new Climb(()=>{})
+fallback.hearts=1
+land(fallback,5)
+fallback.continueFromSafe(3)
+assert.equal(fallback.floor,0)
+assert.equal(fallback.x,195)
 console.log('Passed level boundaries, carrot prices, moving wolves and cat rescues.')
 
 // Landing on the family ledge ends real climbs and practice runs once.
