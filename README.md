@@ -4,6 +4,10 @@
 
 Bunny hops automatically. Hold the left and right buttons to steer, or choose **Settings → Tilt** on a phone. Tap **Bounce!** to jump higher and reach a friendly cat. Each cat chases away the wolf below it. Ten carrots earn an extra heart, and falling is safe.
 
+Every 100 m brings a new scene, from Sunny Meadow to Cherry Grove, Sunset Sands, Snowy Stars and finally Fire Peak at 400 m. Bounce spends as many carrots as the level number. In Fire Peak the wolves jump between two platforms and the cats stay put.
+
+Select **Levels** on the home screen or while paused to practice. Starting above 0 m gives you enough carrots for one Bounce and leaves your best score unchanged.
+
 On a keyboard, steer with the arrow keys and press Space to bounce. To install the game on a phone, open the game link in Safari or Chrome and choose **Add to Home Screen** or **Install app**.
 
 ## Development

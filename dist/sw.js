@@ -1,5 +1,5 @@
-const cacheName='bunny-bounce-3'
-const files=['./','./index.html','./style.css?v=3','./app.js?v=2','./game.js','./meadow.js','./manifest.webmanifest','./fredoka.ttf',
+const cacheName='bunny-bounce-4'
+const files=['./','./index.html','./style.css?v=4','./app.js?v=4','./game.js','./meadow.js','./scenery.js','./manifest.webmanifest','./fredoka.ttf',
   './icon-192.png','./icon-512.png','./icon-180.png',...['title','bunny','cat','wolf','carrot','island'].map(id=>'./art/'+id+'.svg')]
 const urls=new Set(files.map(f=>new URL(f,self.location.href).href))
 self.addEventListener('install',e=>e.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(files)).then(()=>self.skipWaiting())))

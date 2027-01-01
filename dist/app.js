@@ -1,5 +1,5 @@
-import {meadow} from './meadow.js'
-import {Climb,steering,step} from './game.js'
+import {paintSky} from './scenery.js'
+import {Climb,steering,step,worlds,levelSize} from './game.js'
 
 const $=id=>document.getElementById(id)
 
@@ -38,11 +38,16 @@ function fx(from,to,duration,volume=.08,type='sine'){
 function toggleSound(){sound=!sound;save('sound',sound?'on':'off');updateSound();soundOn();fx(450,950,.18)}
 updateSound()
 speaker.onclick=toggleSound
+let skyLevel
+function changeSky(level){
+  skyLevel=level
+  paintSky($('land'),level)
+}
 function resize(){
-  meadow($('land'))
+  changeSky(game?.level??1)
   ratio=Math.min(devicePixelRatio,2)
   field.width=innerWidth*ratio;field.height=innerHeight*ratio
-  scale=Math.min(innerWidth/390,innerHeight/595)
+  scale=Math.min(innerWidth/390,innerHeight/655)
   base=innerHeight*.77
   if(game)draw()
 }
@@ -53,7 +58,11 @@ function hud(){
   $('hearts').setAttribute('aria-label',game.hearts+' hearts')
   $('height').textContent=game.top+' m'
   $('carrots').textContent=game.carrots+' / 10'
-  if(game.top>best){best=game.top;save('best',best)}
+  $('level').textContent='Level '+game.level
+  $('cost').textContent=game.level
+  $('boost').setAttribute('aria-label','Bounce for '+game.level+(game.level===1?' carrot':' carrots'))
+  $('boost').disabled=!game.canBoost
+  if(!game.base&&game.top>best){best=game.top;save('best',best)}
 }
 function message(str,duration=2){
   $('notice').textContent=str;noticeTime=age+duration
@@ -63,12 +72,16 @@ function burst(x,y,n,colors){
 }
 function event(kind,p,below){
   if(kind==='height'){
-    if(p.i%8===4&&game.platforms[p.i+1].kind==='wolf')message('Bounce! Reach the cat!',3)
-    if(p.i===1)message('Keep hopping!',1)
+    if(game.level!==skyLevel){
+      changeSky(game.level)
+      message('Level '+game.level+' · '+worlds[game.level-1],2.5)
+      burst(p.x,p.y+30,30,['#ffd74a','#fff','#ff7595'])
+    }else if(game.platforms[p.i+1].kind==='wolf'&&game.canBoost)message('Bounce! Reach the cat!',2)
+    else if(p.i===1)message('Keep hopping!',1)
     hud();return
   }
   if(kind==='land'){fx(240,460,.12,.025);return}
-  if(kind==='boost'){fx(220,840,.29);burst(p.x,p.y,10,['white','#ffe67a']);return}
+  if(kind==='boost'){hud();fx(220,840,.29);burst(p.x,p.y,10,['white','#ffe67a']);return}
   if(kind==='cat'){
     leap={p,below,start:age}
     message('Cat chased the wolf away!')
@@ -98,23 +111,26 @@ function draw(){
   c.setTransform(scale*ratio,0,0,scale*ratio,innerWidth*ratio/2,base*ratio)
   c.translate(-195,g.camera)
   const bob=3*Math.sin(age*4)
-  for(let i=Math.max(0,Math.floor((g.camera-240)/step));i<g.platforms.length;i++){
+  for(let i=Math.max(g.base,Math.floor((g.camera-240)/step));i<g.platforms.length;i++){
     const p=g.platforms[i]
     if(p.y>g.camera+base/scale+60)break
-    if(!i){
+    if(i===g.base){
       for(let x=195;x<210+innerWidth/scale/2;x+=135){
-        sprite('island',x,-51,155)
-        if(x>195)sprite('island',390-x,-51,155)
+        sprite('island',x,p.y-51,155)
+        if(x>195)sprite('island',390-x,p.y-51,155)
       }
     }else sprite('island',p.x,p.y-38,p.w)
     if(p.kind==='carrot')sprite('carrot',p.x,p.y+13+bob,28)
     if(p.kind==='cat')sprite('cat',p.x,p.y+2,55,1,bob*.02)
-    if(p.kind==='wolf')sprite('wolf',p.x,p.y+1,65,p.x>195?-1:1)
+    if(p.kind==='wolf'){
+      const pos=g.wolfPosition(p)
+      sprite('wolf',pos.x,pos.y+1,65,pos.x>195?-1:1)
+    }
   }
   if(leap){
     const t=Math.min(1,(age-leap.start)/.55),{p,below}=leap
     sprite('wolf',below.x,below.y,65)
-    sprite('cat',p.x+(below.x-p.x)*t,p.y-step*t+50*Math.sin(t*Math.PI),55,1,t*.3)
+    sprite('cat',p.x+(below.x-p.x)*t,p.y+(below.y-p.y)*t+50*Math.sin(t*Math.PI),55,1,t*.3)
     if(t===1){burst(below.x,below.y+20,14,['#fff','#ffc952']);leap=null}
   }
   if(g.boosted&&g.vy>0){
@@ -139,7 +155,7 @@ function frame(now){
   particles=particles.filter(p=>p.death>age)
   for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy-=430*dt}
   if(age>noticeTime)$('notice').textContent=''
-  $('boost').disabled=!game.ready
+  $('boost').disabled=!game.canBoost
   draw()
   if(active)requestAnimationFrame(frame)
 }
@@ -149,19 +165,23 @@ function resume(){
   release();modal.close();soundOn();active=true;time=performance.now()
   requestAnimationFrame(frame)
 }
-function start(){
-  age=0;particles=[];leap=null;game=new Climb(event)
+function start(level=1){
+  age=0;particles=[];leap=null;game=new Climb(event,level)
+  if(level!==skyLevel)changeSky(level)
   $('home').hidden=true;$('game').hidden=false
   hud();resume();fx(330,730,.25)
-  message(tilt?'Tilt left to find a carrot!':'Hold left to find a carrot!',4)
+  if(level>1)message(level===5?'Watch out! Wolves hop here!':worlds[level-1],2)
+  else message(tilt?'Tilt left to find a carrot!':'Hold left to find a carrot!',4)
 }
 function home(){
+  if(skyLevel!==1)changeSky(1)
   active=false;game=null;$('best').textContent='Best '+best+' m'
   $('game').hidden=true;$('home').hidden=false;modal.close()
 }
 home()
 function pause(){if(active){active=false;release();show('pause')}}
-$('start').onclick=start;$('pause').onclick=pause
+$('levels').onclick=()=>show('levels')
+$('start').onclick=()=>start();$('pause').onclick=pause
 $('instructions').onclick=()=>show('help')
 $('settings').onclick=()=>show('options')
 for(const id of ['left','right']){
@@ -228,17 +248,26 @@ function show(page){
     const b=document.createElement('button')
     b.textContent=label;b.className=style;b.onclick=action;target.append(b);return b
   }
-  $('heading').textContent={pause:'Paused',end:'Nice hopping!',help:'How to play',options:'Settings',install:'Install game'}[page]
+  $('heading').textContent={levels:'Try a level',pause:'Paused',end:'Nice hopping!',help:'How to play',options:'Settings',install:'Install game'}[page]
   const back=()=>game?show('pause'):modal.close()
   let exit=back
-  if(page==='pause'){
+  if(page==='levels'){
+    worlds.forEach((name,i)=>{
+      const b=btn('',()=>start(i+1),'world')
+      const preview=document.createElement('canvas')
+      paintSky(preview,i+1,180,112)
+      b.append(preview)
+      b.insertAdjacentHTML('beforeend','<span>'+(i+1)+'. '+name+'<small>'+i*levelSize+' m</small></span>')
+    })
+    text('<p>Practice from any level. Start at 0 m to set a record.</p>')
+  }else if(page==='pause'){
     exit=resume
-    text('<p>'+game.top+' m climbed</p>')
-    btn('Keep playing',resume,'main');btn('Settings',()=>show('options'));btn('How to play',()=>show('help'));btn('Home',home)
+    text('<p>'+worlds[game.level-1]+' · '+game.top+' m</p>')
+    btn('Keep playing',resume,'main');btn('Levels',()=>show('levels'));btn('Settings',()=>show('options'));btn('How to play',()=>show('help'));btn('Home',home)
   }else if(page==='end'){
     exit=home
     text(picture('bunny').replace('<img','<img width="100"')+'<p>You climbed '+game.top+' m<br>Best '+best+' m</p>')
-    btn('Play again',start,'main');btn('Home',home)
+    btn('Play again',()=>start(game.base/levelSize+1),'main');btn('Home',home)
   }else if(page==='options'){
     text('<p>Steer with</p><div class="row" id="modes"></div>')
     btn('Buttons',()=>{controls(false);show(page)},tilt?'':'selected',$('modes'))
@@ -255,12 +284,12 @@ function show(page){
   }else{
     for(const [name,copy] of [
       ['bunny','Bunny hops by herself! Hold left or right to climb. Falling is safe.'],
-      ['carrot','Collect 10 carrots to get an extra heart.'],
-      ['wolf','Landing on a wolf costs one heart.'],
-      ['cat','Tap Bounce! for a big jump. Touch the cat above a wolf to chase it away.']
+      ['carrot','Bounce costs 1 carrot per level. Save 10 carrots for an extra heart.'],
+      ['wolf','Landing on a wolf costs a heart. Wolves hop on Level 5!'],
+      ['cat','Bounce up to a cat to chase away a wolf. Climb 100 m to reach each new level.']
     ])text('<div class="line">'+picture(name)+'<span>'+copy+'</span></div>')
     text('<p>Try Tilt in Settings, or use arrow keys and Space on a keyboard.</p>')
-    btn(game?'Got it':'Play',game?back:start,'main')
+    btn(game?'Got it':'Play',game?back:()=>start(),'main')
   }
   $('close').onclick=exit
   modal.oncancel=e=>{e.preventDefault();exit()}

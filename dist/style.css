@@ -49,18 +49,32 @@ i:nth-of-type(4){top:16%;right:6%;width:4%;background:white}
 .main:before{content:'';position:absolute;width:9%;height:10%;top:12%;left:10%;border-radius:100%;transform:rotate(-14deg);background:#fff9}
 #start{height:10dvh;width:min(34dvh,69vw);font-size:clamp(32px,5.5dvh,68px);gap:.22em;border-width:calc(var(--rim)*1.35)}
 #start svg{height:.82em;width:.82em;filter:drop-shadow(0 .06em #ad3359)}
-#instructions{font-size:clamp(17px,2.45dvh,32px);height:max(45px,6dvh)}
+.menu .row button{font-size:clamp(17px,2.45dvh,32px);height:max(45px,6dvh)}
 #instructions b{display:grid;place-items:center;font-weight:normal;background:var(--ink);color:white;border-radius:50%;width:1.24em;height:1.24em}
 #game header{align-items:flex-start}
 .stats{flex-direction:column;align-items:flex-start;gap:1dvh}
 #hearts svg{width:min(8vw,4.5dvh);height:min(8vw,4.5dvh)}
 #game .pill{height:clamp(35px,5dvh,56px);font-size:clamp(16px,2.4dvh,26px);padding-inline:.7em}
 #game .pill img{width:1.3em}
-#height{position:absolute;top:0;left:50%;transform:translateX(-50%)}
+#game .altitude{position:absolute;top:0;left:50%;transform:translateX(-50%);flex-direction:column;gap:0;height:auto;min-width:4.85em;line-height:1.12;padding:.28em .52em .52em;border-radius:1em}
+#level{font-size:max(14px,.78em);color:#ad3359}
+#height{font-size:1.1em}
 .controls{justify-content:space-between;bottom:var(--bottom);top:auto;--size:clamp(55px,min(17vw,10dvh),100px);max-width:780px;margin:auto}
 .controls button{touch-action:none}
 #right svg{transform:rotate(180deg)}
-#boost{font-size:clamp(21px,min(6.8vw,4dvh),40px);padding-inline:.8em}
+#boost{font-size:clamp(19px,min(6vw,3.8dvh),38px);padding-inline:.64em;gap:.3em}
+#boost>span{display:flex;align-items:center;background:#fff6d9;color:var(--ink);padding:.1em .38em .1em .2em;gap:.13em;font-size:.77em;border-radius:1em;text-shadow:none;box-shadow:0 2px #a63452}
+#boost img{width:1em}
+#boost:disabled{filter:saturate(.5)}
+#content .world{display:flex;justify-content:start;gap:12px;height:clamp(66px,10dvh,86px);padding:6px 8px 10px;border-radius:22px;text-align:left;margin-top:12px;font-size:clamp(17px,4.8vw,21px)}
+.world canvas{position:static;width:34%;height:100%;border-radius:14px;border:2px solid var(--ink)}
+.world small{display:block;color:#8e5367;font-size:15px;margin-top:2px}
+@media(max-width:380px){
+ .menu .row button{padding-inline:.65em}
+ #boost{padding-inline:.4em}
+ #centerTilt{font-size:16px}
+ #hearts svg{width:7vw}
+}
 #notice{position:absolute;top:16%;left:50%;transform:translateX(-50%);font-size:clamp(16px,2.5dvh,24px);padding:.45em 1em .6em;text-align:center;width:max-content;max-width:92vw;pointer-events:none}
 #notice:empty{display:none}
 dialog{width:min(92vw,380px);max-height:90dvh;border-radius:32px;padding:24px;box-shadow:0 7px var(--ink);text-align:center;overscroll-behavior:contain;font-size:18px}
@@ -87,6 +101,17 @@ p{margin:14px 0;line-height:1.35}
 }
 @media(max-height:520px){
  :root{--size:40px;--rim:2px}.menu{top:73%;gap:2.9dvh}#start{font-size:6dvh;height:11dvh;width:38dvh}
- #instructions{height:9dvh;font-size:max(14px,4dvh)}.controls{--size:15dvh}
+ .menu .row button{height:9dvh;font-size:max(14px,4dvh)}.controls{--size:15dvh}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(min-aspect-ratio:6/5){
+  #game header .stats{margin-right:0}
+  #game .altitude{position:static;transform:none;margin-right:auto}
+  #notice{top:max(20dvh,90px);left:max(4vw,env(safe-area-inset-left));transform:none;max-width:23vw;white-space:normal;border-radius:1em}
+}
+@media(max-height:630px){
+  #modal:has(.world){padding:15px}
+  #modal:has(.world) h2{font-size:24px;margin-bottom:18px}
+  #content .world{height:60px;margin-top:8px}
+  .world~p{margin-bottom:4px;font-size:16px}
+}

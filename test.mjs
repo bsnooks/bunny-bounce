@@ -44,3 +44,5 @@ for(const path of cached)assert(existsSync('dist/'+path.split('?')[0]),path)
 console.log('All offline cache paths are present.')
 
 await import('./startup.test.mjs')
+
+await import('./levels.test.mjs')

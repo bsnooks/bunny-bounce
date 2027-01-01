@@ -1,8 +1,8 @@
 // Paint the scenery once per resize. All coordinates are in CSS pixels.
-export function meadow(canvas) {
+export function meadow(canvas,w=innerWidth,h=innerHeight) {
   let seed=538
   function rand(){seed=seed*16807%2147483647;return seed/2147483647}
-  const w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio,2),u=Math.min(h/810,w/650)
+  const d=Math.min(devicePixelRatio,2),u=Math.min(h/810,w/650)
   canvas.width=w*d;canvas.height=h*d
   const c=canvas.getContext('2d')
   c.scale(d,d)
