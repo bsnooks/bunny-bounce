@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=1.1.2">
 <title>Bunny Bounce</title>
 </head>
 <body>
@@ -36,28 +36,39 @@
   </div>
   <div class="menu">
     <button id="start" class="main"><svg><use href="#play"/></svg>Play</button>
-    <button id="instructions"><b>?</b>How to play</button>
+    <div class="row">
+      <button id="levels"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 26L10 9L15 16L21 4L31 26Z" fill="#72cd90" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M17 13L21 5L25 14L20 12Z" fill="#fff"/></svg>Levels</button>
+      <button id="instructions"><b>?</b>How to play</button>
+    </div>
   </div>
+  <small id="version">v1.1.2</small>
 </main>
 <section id="game" hidden aria-label="Bunny Bounce game">
   <canvas id="field"></canvas>
   <header>
     <div class="stats"><div id="hearts"></div><div class="pill"><img src="art/carrot.svg" alt="Carrots"><span id="carrots">0 / 10</span></div></div>
-    <div id="height" class="pill">0 m</div>
+    <div class="altitude pill"><span id="level">Level 1</span><span id="height">0 m</span></div>
     <button class="round" id="pause" aria-label="Pause"><svg viewBox="0 0 32 32"><rect x="6" y="4" width="7" height="24" rx="3"/><rect x="19" y="4" width="7" height="24" rx="3"/></svg></button>
   </header>
+  <div id="damage" aria-hidden="true"><span>−1<svg viewBox="0 0 64 58">
+    <g stroke="#5a263c" stroke-width="4" stroke-linejoin="round" fill="#ff4b71">
+      <path d="M30 12C18 -7 0 5 3 19Q4 32 27 52L24 34L32 26L23 21Z"/>
+      <path d="M36 12C47 -6 65 5 61 20Q59 33 34 53L32 36L41 24L32 20Z"/>
+    </g>
+    <path d="M10 17Q10 10 16 10" stroke="white" stroke-width="4" stroke-linecap="round" fill="none"/>
+  </svg></span></div>
   <div id="notice" role="status"></div>
   <div class="controls">
     <button id="left" class="round" aria-label="Move left"><svg><use href="#arrow"/></svg></button>
     <button id="centerTilt" hidden>Recenter</button>
-    <button class="main" id="boost">Bounce!</button>
+    <button class="main" id="boost">Bounce!<span><img src="art/carrot.svg" alt=""><span id="cost">1</span></span></button>
     <button id="right" class="round" aria-label="Move right"><svg><use href="#arrow"/></svg></button>
   </div>
 </section>
 <dialog id="modal" aria-labelledby="heading">
 <button aria-label="Close" class="round" id="close">×</button>
-<h2 id="heading"></h2>
+<h2 tabindex="-1" id="heading"></h2>
 <div id="content"></div>
 </dialog>
-<script type="module" src="app.js?v=2"></script>
+<script type="module" src="app.js?v=1.1.2"></script>
 </body></html>
