@@ -77,3 +77,44 @@ for(const time of [0,2.12,3,4.6,5]){
   assert.equal(g.hearts,3)
 }
 console.log('Passed level boundaries, carrot prices, moving wolves and cat rescues.')
+
+// Landing on the family ledge ends real climbs and practice runs once.
+// Merely crossing its height on a jump shouldn't count.
+for(const base of [0,400,498]){
+  const events=[]
+  const g=new Climb(kind=>events.push(kind),levelAt(base),base)
+  g.top=498
+  g.extend()
+  assert.equal(g.platforms.length,501)
+  assert.equal(g.platforms[500].kind,'family')
+  land(g,498)
+  if(base===498){
+    g.x=195
+    g.boost()
+    assert.equal(g.carrots,0)
+  }else{
+    land(g,499)
+    // A boost from the last normal ledge can go above the summit.
+    if(base===400)g.boost()
+    g.x=195
+  }
+  let above=false
+  for(let i=0;i<220&&!g.won;i++){
+    g.tick(1/120,0)
+    if(g.y>500*step){
+      above=true
+      assert(!g.won)
+    }
+  }
+  assert(above)
+  assert(g.won)
+  assert.equal(g.top,500)
+  assert.equal(g.floor,500)
+  assert.equal(g.level,5)
+  assert(!g.canBoost)
+  g.boost()
+  g.tick(1/120,1)
+  assert.equal(g.y,500*step)
+  assert.equal(events.filter(e=>e==='win').length,1)
+}
+console.log('Passed 500 m family rescue, overshoot and end-of-game checks.')

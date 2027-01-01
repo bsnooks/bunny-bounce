@@ -1,12 +1,12 @@
 import {paintSky} from './scenery.js'
-import {Climb,steering,step,worlds,levelSize} from './game.js'
+import {Climb,steering,step,worlds,levelSize,summit,levelAt} from './game.js'
 
 const $=id=>document.getElementById(id)
 
 const heart='<svg aria-hidden="true"><use href="#heart"/></svg>'
 const picture=name=>'<img src="art/'+name+'.svg" alt="">'
 const images={}
-for(const name of ['cat','wolf','bunny','island','carrot']){
+for(const name of ['cat','wolf','bunny','family','island','carrot']){
   const img=new Image()
   img.src='art/'+name+'.svg'
   images[name]=img
@@ -38,13 +38,13 @@ function fx(from,to,duration,volume=.08,type='sine'){
 function toggleSound(){sound=!sound;save('sound',sound?'on':'off');updateSound();soundOn();fx(450,950,.18)}
 updateSound()
 speaker.onclick=toggleSound
-let skyLevel
+let skyLevel,wonAt
 function changeSky(level){
   skyLevel=level
   paintSky($('land'),level)
 }
 function resize(){
-  changeSky(game?.level??1)
+  changeSky(game?.won&&!active?1:game?.level??1)
   ratio=Math.min(devicePixelRatio,2)
   field.width=innerWidth*ratio;field.height=innerHeight*ratio
   scale=Math.min(innerWidth/390,innerHeight/655)
@@ -71,12 +71,22 @@ function burst(x,y,n,colors){
   for(let i=0;i<n;i++)particles.push({x,y,vx:Math.random()*230-115,vy:Math.random()*200+20,death:age+.55,color:colors[i%colors.length]})
 }
 function event(kind,p,below){
+  if(kind==='win'){
+    wonAt=age
+    release()
+    hud()
+    message('')
+    burst(p.x,p.y+46,56,['#fff8a6','#ff749c','#fff','#77fbd5'])
+    fx(360,1480,.48)
+    return
+  }
   if(kind==='height'){
     if(game.level!==skyLevel){
       changeSky(game.level)
       message('Level '+game.level+' · '+worlds[game.level-1],2.5)
       burst(p.x,p.y+30,30,['#ffd74a','#fff','#ff7595'])
-    }else if(game.platforms[p.i+1].kind==='wolf'&&game.canBoost)message('Bounce! Reach the cat!',2)
+    }else if(p.i===summit-3)message('The bunnies are just ahead!',2)
+    else if(game.platforms[p.i+1].kind==='wolf'&&game.canBoost)message('Bounce! Reach the cat!',2)
     else if(p.i===1)message('Keep hopping!',1)
     hud();return
   }
@@ -111,9 +121,15 @@ function draw(){
   c.setTransform(scale*ratio,0,0,scale*ratio,innerWidth*ratio/2,base*ratio)
   c.translate(-195,g.camera)
   const bob=3*Math.sin(age*4)
+  const reunion=g.won?Math.min(1,(age-wonAt)/.64):0
   for(let i=Math.max(g.base,Math.floor((g.camera-240)/step));i<g.platforms.length;i++){
     const p=g.platforms[i]
     if(p.y>g.camera+base/scale+60)break
+    if(p.kind==='family'){
+      sprite('island',p.x,p.y-p.w*.32,p.w)
+      sprite('family',p.x+25,p.y+1+14*Math.abs(Math.sin(reunion*2*Math.PI)),136)
+      continue
+    }
     if(i===g.base){
       for(let x=195;x<210+innerWidth/scale/2;x+=135){
         sprite('island',x,p.y-51,155)
@@ -139,7 +155,8 @@ function draw(){
       c.fillStyle='#ffffffaa';c.fill()
     }
   }
-  sprite('bunny',g.x,g.y-3,58,g.direction,g.vx*g.direction*.00028)
+  const bunnyX=g.x+(132-g.x)*reunion
+  sprite('bunny',bunnyX,g.y-3+52*4*reunion*(1-reunion),58,g.won?1:g.direction,g.vx*g.direction*.00028)
   for(const p of particles){
     c.fillStyle=p.color;c.beginPath()
     c.arc(p.x,-p.y,Math.max(0,(p.death-age)*8),0,Math.PI*2);c.fill()
@@ -157,6 +174,12 @@ function frame(now){
   if(age>noticeTime)$('notice').textContent=''
   $('boost').disabled=!game.canBoost
   draw()
+  if(game.won&&age-wonAt>=1){
+    active=false
+    $('game').hidden=true
+    changeSky(1)
+    show('win')
+  }
   if(active)requestAnimationFrame(frame)
 }
 function release(){held.clear();$('left').classList.remove('down');$('right').classList.remove('down')}
@@ -165,12 +188,13 @@ function resume(){
   release();modal.close();soundOn();active=true;time=performance.now()
   requestAnimationFrame(frame)
 }
-function start(level=1){
-  age=0;particles=[];leap=null;game=new Climb(event,level)
+function start(level=1,startHeight){
+  age=0;particles=[];leap=null;game=new Climb(event,level,startHeight)
   if(level!==skyLevel)changeSky(level)
   $('home').hidden=true;$('game').hidden=false
   hud();resume();fx(330,730,.25)
-  if(level>1)message(level===5?'Watch out! Wolves hop here!':worlds[level-1],2)
+  if(game.base===summit-2)message('Tap Bounce! to save them!',6)
+  else if(level>1)message(level===5?'Watch out! Wolves hop here!':worlds[level-1],2)
   else message(tilt?'Tilt left to find a carrot!':'Hold left to find a carrot!',4)
 }
 function home(){
@@ -179,7 +203,7 @@ function home(){
   $('game').hidden=true;$('home').hidden=false;modal.close()
 }
 home()
-function pause(){if(active){active=false;release();show('pause')}}
+function pause(){if(active&&!game.won){active=false;release();show('pause')}}
 $('levels').onclick=()=>show('levels')
 $('start').onclick=()=>start();$('pause').onclick=pause
 $('instructions').onclick=()=>show('help')
@@ -248,10 +272,18 @@ function show(page){
     const b=document.createElement('button')
     b.textContent=label;b.className=style;b.onclick=action;target.append(b);return b
   }
-  $('heading').textContent={levels:'Try a level',pause:'Paused',end:'Nice hopping!',help:'How to play',options:'Settings',install:'Install game'}[page]
+  $('heading').textContent={win:'You win!',levels:'Try a level',pause:'Paused',end:'Nice hopping!',help:'How to play',options:'Settings',install:'Install game'}[page]
   const back=()=>game?show('pause'):modal.close()
   let exit=back
-  if(page==='levels'){
+  if(page==='win'){
+    exit=home
+    text(`<div class="reunion">
+      <div class="rabbits"><img class="rescuer" src="art/bunny.svg" alt="Bunny"><img class="family" src="art/family.svg" alt="Three rescued bunnies"></div>
+      <div class="summit"><svg aria-hidden="true"><use href="#cup"/></svg>${summit} m</div>
+    </div><p>You rescued the bunny family!</p>`)
+    btn('Play again',()=>start(),'main')
+    btn('Home',home)
+  }else if(page==='levels'){
     worlds.forEach((name,i)=>{
       const b=btn('',()=>start(i+1),'world')
       const preview=document.createElement('canvas')
@@ -267,7 +299,7 @@ function show(page){
   }else if(page==='end'){
     exit=home
     text(picture('bunny').replace('<img','<img width="100"')+'<p>You climbed '+game.top+' m<br>Best '+best+' m</p>')
-    btn('Play again',()=>start(game.base/levelSize+1),'main');btn('Home',home)
+    btn('Play again',()=>start(levelAt(game.base),game.base),'main');btn('Home',home)
   }else if(page==='options'){
     text('<p>Steer with</p><div class="row" id="modes"></div>')
     btn('Buttons',()=>{controls(false);show(page)},tilt?'':'selected',$('modes'))
@@ -288,6 +320,7 @@ function show(page){
       ['wolf','Landing on a wolf costs a heart. Wolves hop on Level 5!'],
       ['cat','Bounce up to a cat to chase away a wolf. Climb 100 m to reach each new level.']
     ])text('<div class="line">'+picture(name)+'<span>'+copy+'</span></div>')
+    text('<p>Reach '+summit+' m to rescue the bunny family!</p>')
     text('<p>Try Tilt in Settings, or use arrow keys and Space on a keyboard.</p>')
     btn(game?'Got it':'Play',game?back:()=>start(),'main')
   }
@@ -298,3 +331,6 @@ function show(page){
   modal.onclose=()=>{tiltAttempt++;if(!tilt)controls(false)}
 }
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{})
+
+// This practice link starts two ledges from home and never sets a best score.
+if(window.location?.hash==='#rescue')start(worlds.length,summit-2)

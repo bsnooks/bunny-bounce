@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="188" viewBox="0 0 280 188">
+  <defs>
+    <g id="rabbit" stroke="#512c3b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="30" cy="133" r="15"/>
+      <path d="M39 99Q13 130 33 154Q60 174 87 154Q104 132 81 99Z"/>
+      <ellipse cx="60" cy="139" rx="19" ry="20" fill="#fff8eb" stroke="none"/>
+      <ellipse cx="35" cy="155" rx="15" ry="10"/>
+      <ellipse cx="85" cy="155" rx="15" ry="10"/>
+      <path d="M32 112C18 127 38 149 47 128L47 114M88 112C102 127 82 149 73 128L73 114"/>
+      <path d="M26 57C1 14 18 -1 31 7Q43 14 48 48Q60 45 72 48Q82 -6 101 7Q116 17 94 57C133 101 92 120 60 120C28 120 -13 101 26 57Z"/>
+      <g stroke="none">
+        <path d="M33 52C11 9 32 -1 42 49M78 49C88 -1 109 9 87 52" fill="#ff99b3"/>
+        <ellipse cx="29" cy="94" rx="10" ry="6" fill="#ff99a7"/>
+        <ellipse cx="91" cy="94" rx="10" ry="6" fill="#ff99a7"/>
+      </g>
+      <path d="M29 82Q36 69 43 82M77 82Q84 69 91 82" fill="none"/>
+      <path d="M57 86H63L60 89ZM52 92Q60 95 68 92Q66 104 60 104Q54 104 52 92Z" fill="#ff7d91" stroke-width="3.5"/>
+    </g>
+    <g id="flower" stroke="#65323f" stroke-width="2.8">
+      <path d="M0 -9C9 -23 22 -10 12 0C26 11 9 22 1 12C-9 25 -21 12 -12 2C-25 -9 -9 -21 0 -9Z" fill="#ff789f"/>
+      <circle r="6" fill="#ffe169"/>
+    </g>
+  </defs>
+  <use href="#rabbit" transform="translate(83 1)" fill="#ffd193"/>
+  <use href="#rabbit" transform="translate(3 49) rotate(-7 60 84) scale(.78)" fill="#fffdf8"/>
+  <use href="#flower" transform="translate(22 90) rotate(17) scale(.72)"/>
+  <use href="#rabbit" transform="translate(173 53) rotate(8 60 84) scale(.76)" fill="#dac9ff"/>
+  <path d="M131 146C115 139 118 161 131 154Q136 159 141 154C156 162 156 138 141 146Q135 142 131 146Z" fill="#5ee1cb" stroke="#512c3b" stroke-width="3" transform="translate(7 -15)"/>
+  <g fill="#ff547f" stroke="#602d3b" stroke-width="3.5">
+    <path d="M61 43C29 24 51 8 61 21C71 8 93 24 61 43Z" transform="rotate(-12 61 28)"/>
+    <path d="M220 39C188 20 210 4 220 17C230 4 252 20 220 39Z" transform="rotate(12 220 24)"/>
+  </g>
+</svg>

@@ -125,3 +125,22 @@ p{margin:14px 0;line-height:1.35}
   #content .world{height:60px;margin-top:8px}
   .world~p{margin-bottom:4px;font-size:16px}
 }
+dialog:has(.reunion)::backdrop{background:#4c2a500c;backdrop-filter:none}
+dialog:has(.reunion){background:linear-gradient(#fffdf1,#fff6ce 58%,#fffdf1 83%);padding:22px}
+dialog:has(.reunion) h2{font-size:clamp(36px,6.4dvh,54px);line-height:1.1;color:#ff628a;-webkit-text-stroke:.1em var(--ink);paint-order:stroke fill;text-shadow:0 .07em var(--ink);margin:0 0 8px}
+.reunion{position:relative}
+.rabbits{display:flex;align-items:end;justify-content:center;position:relative;margin:auto;width:min(100%,44dvh);padding:10px 0}
+.rabbits:before{content:'';position:absolute;inset:8% 0 0;border-radius:50%;background:repeating-conic-gradient(#ffd25150 0 12deg,transparent 12deg 24deg);mask-image:radial-gradient(black 38%,transparent 71%)}
+.rabbits:after{content:'';position:absolute;bottom:9%;width:92%;height:10%;background:#f4ce7ab0;border-radius:50%}
+.rabbits img{z-index:1}
+.family{width:65%;margin-left:-10%}
+.rescuer{width:45%;animation:celebrate 1.6s ease-in-out infinite;transform-origin:bottom}
+@keyframes celebrate{50%{transform:translateY(-12%) rotate(-7deg)}}
+.summit{display:flex;justify-content:center;align-items:center;gap:.3em;font-size:24px}
+.reunion+p{margin:6px 0 20px;font-size:clamp(17px,4.6vw,20px)}
+@media(max-height:500px) and (orientation:landscape){
+  dialog:has(.reunion){width:min(92vw,580px);padding:15px 22px}
+  dialog:has(.reunion) #content{display:grid;grid-template-columns:1fr 1fr;column-gap:18px;align-items:center}
+  .reunion{grid-row:1/4}
+  .reunion+p{margin:0}
+}
