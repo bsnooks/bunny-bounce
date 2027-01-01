@@ -23,6 +23,8 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
+      - name: Stamp the Pages version and offline cache
+        run: node version.mjs "$GITHUB_RUN_NUMBER"
       - name: Test the game and offline assets
         run: node test.mjs
       - uses: actions/configure-pages@v6

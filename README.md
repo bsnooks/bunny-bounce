@@ -16,7 +16,8 @@ The files in `dist/` are the editable game source and the complete static websit
 
 - Run `node test.mjs` with Node.js 24 to test the game logic, Play button, controls and offline assets.
 - Run `python3 -m http.server 3000 --directory dist` and open http://localhost:3000/ to play locally.
-- Keep asset paths relative so the game works under `/bunny-bounce/`. When updating cached files, bump the cache name in `dist/sw.js` and keep its asset list in sync with the page.
+- Keep asset paths relative so the game works under `/bunny-bounce/`. Keep the asset list in `dist/sw.js` in sync with the page.
+- The home screen shows the version in the bottom right. The last number is the GitHub Actions run number on Pages. For local previews, use `node version.mjs 0` or another preview number to update the label, asset URLs and offline cache together.
 
 ## Publishing
 
